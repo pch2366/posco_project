@@ -1,0 +1,21 @@
+# 용량이 큰 데이터
+parquet 데이터셋/
+prep/interim/
+prep/analysis/analysis_cache/
+*.parquet
+
+# 압축 파일과 임시 파일
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+
+# 공개하지 않는 자료
+/프로젝트 관련 실습/
+/prep/analysis/code/
+/prep/ppt_code/
+/prep/(참고)*
+/wafers-core/
+/wafers_dashboard.html
+/팀1_웨하스_*
+/팀_웨하스_*.docx
+/팀_웨하스_*.pptx

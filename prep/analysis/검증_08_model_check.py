@@ -1,5 +1,5 @@
 """
-08_model_check.py — 모델 성능 수치 대조 (PPT p.33, p.36, p.62)
+검증_08_model_check.py — 모델 성능 수치 대조 (PPT p.33, p.36, p.62)
 ============================================================
 
 [먼저 실행] 저장소의 평가 스크립트를 05가 만든 interim으로 돌려 결과 JSON을 만든다.
@@ -11,7 +11,7 @@
 
 [이 스크립트] 위 JSON을 읽어 PPT 숫자와 대조만 한다 (모델을 다시 돌리지 않음).
   $env:WAFERS_EVAL_JSON = "D:\\...\\wafers-core\\outputs\\eval_summary.json"
-  python analysis/08_model_check.py
+  python 검증_08_model_check.py
 
 [용어]  (저장소 evaluate.py 정의)
 - 관측 가능 사건: 고장 전에 판단할 기록이 있었던 냉각손실 사건 (테스트 구간)

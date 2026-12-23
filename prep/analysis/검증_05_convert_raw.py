@@ -1,15 +1,15 @@
 """
-05_convert_raw.py — 원본 4초 CSV → parquet 변환 + 원천 품질 집계 (PPT p.10)
+검증_05_convert_raw.py — 원본 4초 CSV → parquet 변환 + 원천 품질 집계 (PPT p.10)
 =========================================================================
 
-[무슨 일을 하나요?]
+[하는 일]
 원본 CSV 20개(약 25~30GB)는 읽는 데 오래 걸립니다. 그래서 이 스크립트에서 **딱 한 번만** 읽고,
   ① 원천 행 수 · 완전 중복 행 수 · 컬럼별 결측 수를 세고        → raw_quality.csv
   ② 완전 중복을 지운 데이터를 장비별 parquet로 저장하고          → {장비}.parquet
   ③ 고장 기록 합본과 장비별 기록 범위를 저장합니다              → faults.parquet, manifest.json
 06~08 분석 스크립트는 이 parquet만 읽으므로 빠르게 여러 번 돌릴 수 있습니다.
 
-[덤: 출력 폴더 = 모델 입력 형식(interim)]
+[출력 폴더 = 모델 입력 형식(interim)]
 ②③의 파일 이름·컬럼은 저장소 `ml/data/interim/`이 기대하는 형식과 같습니다.
 그래서 이 폴더를 interim으로 지정하면 저장소의 `ml/scripts/02_evaluate.py`로 모델 성능(p.33)도 검증할 수 있습니다.
 
@@ -17,11 +17,11 @@
 - p.9·10 : 원천 82,189,440행 → 완전 중복 5,470행 제거 → 82,183,970행
 - p.10   : 결측 센서 16개 0건 · 공정 단계 616행 · 셔터 1,166행 · 셔터 결측률 0.0014%
 
-[실행]  (노트북에서 오래 걸립니다. 켜 두고 다른 일을 하셔도 됩니다.)
+[실행]  (원본이 약 25~30GB라 오래 걸립니다.)
   $env:WAFERS_RAW_DIR   = "D:\\phm_data_challenge_2018\\train"
   $env:WAFERS_FAULT_DIR = "D:\\phm_data_challenge_2018\\train\\train_faults"
   $env:WAFERS_INTERIM_DIR = "D:\\wafers\\interim"
-  python analysis/05_convert_raw.py
+  python 검증_05_convert_raw.py
 이미 변환된 장비는 건너뜁니다 (중간에 끊겨도 다시 실행하면 이어서 진행).
 """
 import glob
@@ -90,4 +90,4 @@ for f in files:
 faults = c.load_fault_records().rename(columns={"tool": "Tool"})
 faults[["Tool", "time", "fault_type", "fault_name"]].to_parquet(OUT_DIR / "faults.parquet", index=False)
 print(f"\n저장 위치: {OUT_DIR.resolve()}")
-print("다음 단계: python analysis/06_sensor_stats.py")
+print("다음 단계: python 검증_06_sensor_stats.py")

@@ -1,5 +1,5 @@
 """
-03_h3_fault_types.py — 가설 3: 고장 유형별 관측 패턴 차이 (PPT p.19, p.24)
+검증_03_h3_fault_types.py — 가설 3: 고장 유형별 관측 패턴 차이 (PPT p.19, p.24)
 ==========================================================================
 
 [검증하는 PPT 수치]
@@ -19,7 +19,7 @@
   귀무가설: 고압과 저압의 '관측 불가' 비율이 같다
   대립가설: 고압의 관측 불가 비율이 더 크다 (단측)
 
-[실행]  python analysis/03_h3_fault_types.py
+[실행]  python 검증_03_h3_fault_types.py
 """
 import sys
 from pathlib import Path

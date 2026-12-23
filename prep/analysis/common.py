@@ -2,7 +2,7 @@
 common.py — 모든 분석 스크립트가 공유하는 데이터 로드·정의 모듈
 =================================================================
 
-[왜 이 파일이 필요한가?]
+[이 파일의 역할]
 PPT 수치는 "어떻게 정의했느냐"에 따라 값이 달라집니다.
 (예: 고장을 1시간 안에 이어지면 1건으로 볼지, 10분 판단 시점을 어디서부터 만들지)
 그래서 정의를 한 곳에 모아 두고, 01~0N 스크립트가 모두 같은 정의를 쓰게 합니다.
@@ -10,8 +10,7 @@ PPT 수치는 "어떻게 정의했느냐"에 따라 값이 달라집니다.
 [정의의 출처]
 아래 상수와 함수는 팀 저장소 `ml/scripts/config.py`, `ml/scripts/data.py`,
 `ml/scripts/features.py`의 정의를 그대로 옮긴 것입니다. (모델이 실제로 쓴 정의 = PPT 정의)
-저장소 함수를 import하지 않고 직접 옮겨 적은 이유는, 공부할 때 한 파일 안에서
-흐름을 끝까지 따라갈 수 있게 하기 위해서입니다.
+저장소 없이 이 폴더만으로도 실행할 수 있도록 함수를 직접 옮겨 적었습니다.
 
 [입력 데이터 2종]
 1) 세그먼트 parquet 20개 (M01_01.parquet ~ M02_10.parquet)
@@ -21,7 +20,7 @@ PPT 수치는 "어떻게 정의했느냐"에 따라 값이 달라집니다.
 2) 고장 기록 CSV 20개 (01_M01_train_fault_data.csv ~ 10_M02_...)
    - PHM 2018 원본 그대로: time, fault_name, Tool
 
-[한계 — 꼭 기억할 것]
+[한계]
 세그먼트 안의 4초 행 시각은 저장돼 있지 않습니다.
 그래서 식각(셔터=1) 행 시각은 "time_start~time_end 사이에 n_rows개를 고르게 배치"해 복원합니다.
 구간 안에 짧은 공백이 숨어 있으면 오차가 생기므로, 결과표에 '근사'로 표시합니다.
@@ -42,7 +41,7 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 SEG_DIR = Path(os.environ.get("WAFERS_SEG_DIR", "data/segments"))
 FAULT_DIR = Path(os.environ.get("WAFERS_FAULT_DIR", "data/train_faults"))
-# 05_convert_raw.py가 만드는 4초 원본 parquet 폴더 (= 저장소 모델 입력 interim 형식)
+# 검증_05_convert_raw.py가 만드는 4초 원본 parquet 폴더 (= 저장소 모델 입력 interim 형식)
 INTERIM_DIR = Path(os.environ.get("WAFERS_INTERIM_DIR", "data/interim"))
 SHUTTER_RAW = "FIXTURESHUTTERPOSITION"       # 원본 CSV의 셔터 컬럼명 (세그먼트에서는 'shutter')
 
@@ -279,7 +278,7 @@ CACHE_DIR = Path(os.environ.get("WAFERS_CACHE_DIR", "analysis_cache"))
 
 
 def load_raw_tool(tool: str, columns: list[str] | None = None) -> pd.DataFrame:
-    """05_convert_raw.py가 저장한 4초 원본(중복 제거됨) 1대를 읽는다."""
+    """검증_05_convert_raw.py가 저장한 4초 원본(중복 제거됨) 1대를 읽는다."""
     return pd.read_parquet(INTERIM_DIR / f"{tool}.parquet", columns=columns)
 
 

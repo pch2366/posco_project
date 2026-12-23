@@ -1,8 +1,8 @@
 """
-06_sensor_stats.py — 원천 품질 · 스파이크 · 가설 1 · 센서 상관 (PPT p.10, p.11, p.14~15)
+검증_06_sensor_stats.py — 원천 품질 · 스파이크 · 가설 1 · 센서 상관 (PPT p.10, p.11, p.14~15)
 =====================================================================================
 
-[먼저 실행]  python analysis/05_convert_raw.py   (4초 원본 → data/interim/*.parquet)
+[먼저 실행]  python 검증_05_convert_raw.py   (4초 원본 → data/interim/*.parquet)
 
 [검증하는 PPT 수치]
 - p.10 : 원천 82,189,440 → 중복 5,470 제거 → 82,183,970 / 결측 센서 16개 0건 · 공정 단계 616 · 셔터 1,166 (0.0014%)
@@ -14,7 +14,7 @@
 
 [장비가 20대 미만이면] 있는 장비만 계산하고, 20대 합계 비교는 건너뜁니다 (테스트용).
 
-[실행]  python analysis/06_sensor_stats.py
+[실행]  python 검증_06_sensor_stats.py
 """
 import glob
 import sys
@@ -30,7 +30,7 @@ import common as c  # noqa: E402
 SH = c.SHUTTER_RAW
 tools = sorted(Path(p).stem for p in glob.glob(str(c.INTERIM_DIR / "[0-9][0-9]M0[12].parquet")))
 if not tools:
-    sys.exit("data/interim/*.parquet 이 없습니다. 먼저 05_convert_raw.py를 실행하세요.")
+    sys.exit("data/interim/*.parquet 이 없습니다. 먼저 검증_05_convert_raw.py를 실행하세요.")
 ALL20 = len(tools) == 20
 print(f"대상 장비 {len(tools)}대: {', '.join(tools)}")
 
